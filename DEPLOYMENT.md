@@ -2,7 +2,7 @@
 
 ## 🌐 Live Demo
 
-**Frontend**: https://powerx1.github.io/ai-image-generator/AI-Image-Web/
+**Frontend**: https://powerx03.github.io/ai-image-generator/AI-Image-Web/
 
 ## 📋 Deployment Status
 
@@ -27,7 +27,7 @@ Your AI Image Generator requires:
 
 ### Already Deployed! ✅
 
-Your frontend is live at: https://powerx1.github.io/ai-image-generator/AI-Image-Web/
+Your frontend is live at: https://powerx03.github.io/ai-image-generator/AI-Image-Web/
 
 ### What's Hosted:
 - ✅ Main page (Text-to-Image UI)
@@ -110,7 +110,7 @@ ngrok http 8000
 ```
 
 ### For Presentation:
-- Show the live frontend: https://powerx1.github.io/ai-image-generator/AI-Image-Web/
+- Show the live frontend: https://powerx03.github.io/ai-image-generator/AI-Image-Web/
 - Demo backend locally
 - Explain the architecture
 
