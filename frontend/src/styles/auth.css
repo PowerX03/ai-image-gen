@@ -1,0 +1,230 @@
+.auth {
+  display: grid;
+  grid-template-rows: auto clamp(8rem, 24vw, 14rem) 1fr;
+  grid-template-areas: 'header' 'art' 'main';
+  min-height: 100dvh;
+}
+
+.auth__header {
+  display: flex;
+  grid-area: header;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--page-gutter);
+}
+
+.auth__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--control-height);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.auth__main {
+  display: grid;
+  grid-area: main;
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  padding: var(--space-6) var(--page-gutter) var(--space-7);
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 26rem;
+  animation: rise var(--duration-base) var(--ease-out);
+}
+
+.auth-form__title {
+  font-size: var(--text-2xl);
+  font-stretch: 80%;
+}
+
+.auth-form__subtitle {
+  margin: var(--space-2) 0 var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.auth-form__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.auth-form__footer {
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.notice {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-raised);
+  font-size: var(--text-sm);
+}
+
+.notice__title {
+  font-weight: 600;
+}
+
+.notice code {
+  margin-right: var(--space-3);
+  color: var(--color-accent);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+/* Password strength */
+.strength {
+  --strength-color: var(--color-control-line);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.strength[data-level='1'] {
+  --strength-color: var(--color-error);
+}
+
+.strength[data-level='2'] {
+  --strength-color: var(--color-warning);
+}
+
+.strength[data-level='3'] {
+  --strength-color: var(--color-success);
+}
+
+.strength__bar {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+}
+
+.strength__bar span {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-line);
+  transition: background-color var(--duration-base);
+}
+
+.strength[data-level='1'] span:nth-child(-n + 1),
+.strength[data-level='2'] span:nth-child(-n + 2),
+.strength[data-level='3'] .strength__bar span {
+  background: var(--strength-color);
+}
+
+.strength .strength__text {
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* Social login */
+.social {
+  margin-top: var(--space-5);
+}
+
+.social__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-stretch: 100%;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.social__heading::before,
+.social__heading::after {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+  content: '';
+}
+
+.social__buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.social__buttons .button {
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+/* Artwork: each noisier layer fades in turn, leaving the finished picture. */
+.artwork {
+  position: relative;
+  grid-area: art;
+  overflow: hidden;
+}
+
+.artwork img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.artwork__step {
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: denoise 900ms ease-in-out backwards;
+}
+
+.artwork__step:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.artwork__step:nth-child(3) {
+  animation-delay: 650ms;
+}
+
+.artwork__step:nth-child(2) {
+  animation-delay: 1150ms;
+}
+
+@keyframes denoise {
+  from {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 60rem) {
+  .auth {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(30rem, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: 'header art' 'main art';
+  }
+
+  .auth__header {
+    padding: var(--space-3) var(--space-6);
+  }
+
+  .artwork {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+
+  .artwork img {
+    object-position: 60% 50%;
+  }
+}

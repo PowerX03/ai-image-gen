@@ -1,0 +1,347 @@
+.studio {
+  display: grid;
+  animation: rise var(--duration-base) var(--ease-out);
+}
+
+/* Control panel */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.panel__body {
+  padding: var(--space-5) var(--page-gutter);
+}
+
+.panel__title {
+  font-size: var(--text-xl);
+}
+
+.panel__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: var(--space-3) var(--page-gutter);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+
+/* Stage */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5) var(--page-gutter);
+  background: var(--color-stage);
+  scroll-margin-top: 6rem;
+}
+
+.frame-area {
+  display: grid;
+  flex: none;
+  place-items: center;
+  container-type: inline-size;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100cqw, 64svh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  background: var(--color-well);
+  transition:
+    width var(--duration-base) var(--ease-out),
+    aspect-ratio var(--duration-base) var(--ease-out);
+}
+
+.frame__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: reveal 900ms ease-out;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Oversized so it can jump around without exposing an edge. */
+.frame__noise {
+  position: absolute;
+  inset: -96px;
+  background: url('../assets/images/noise.png') 0 0 / 384px;
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms ease-out;
+}
+
+.frame[data-state='empty'] .frame__noise {
+  opacity: 0.07;
+}
+
+.frame[data-state='loading'] .frame__noise {
+  opacity: 0.42;
+  animation: static 1500ms steps(1) infinite;
+}
+
+.frame[data-state='reading'] .frame__noise {
+  opacity: 0.3;
+  animation: static 1500ms steps(1) infinite;
+}
+
+@keyframes static {
+  0% {
+    transform: translate(0, 0);
+  }
+  17% {
+    transform: translate(-56px, 32px);
+  }
+  34% {
+    transform: translate(40px, -72px);
+  }
+  51% {
+    transform: translate(72px, 48px);
+  }
+  68% {
+    transform: translate(-32px, -40px);
+  }
+  85% {
+    transform: translate(24px, 80px);
+  }
+}
+
+.frame__message {
+  z-index: 1;
+  max-width: 24rem;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.frame__title {
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-stretch: 88%;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.frame__features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-4);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* Text below the frame */
+.stage__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 3rem;
+}
+
+.stage__caption--centered {
+  justify-content: center;
+}
+
+.stage__text {
+  min-width: 0;
+}
+
+.stage__title {
+  font-weight: 600;
+}
+
+.stage__title--clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.stage__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.elapsed {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Generated description */
+.caption {
+  display: grid;
+  gap: var(--space-3);
+  animation: rise var(--duration-base) var(--ease-out);
+}
+
+.caption__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.caption__question {
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.caption__text {
+  max-width: 60ch;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* History */
+.history {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-raised-hover);
+}
+
+.history__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.history__header .button {
+  margin-right: calc(var(--space-3) * -1);
+}
+
+.history__title {
+  font-size: var(--text-md);
+}
+
+/* Padding keeps focus and selection outlines from being clipped by the scroller. */
+.history__list {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline: -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.history__item {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  background: var(--color-well);
+  opacity: 0.65;
+  transition: opacity var(--duration-fast);
+}
+
+.history__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.history__item:hover,
+.history__item[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.history__item[aria-pressed='true'] {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+}
+
+.history__item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  opacity: 1;
+}
+
+/* Side by side, filling the window; each column scrolls on its own. */
+@media (min-width: 48rem) and (min-height: 34rem) {
+  .app:has(.studio) {
+    height: 100dvh;
+  }
+
+  .studio {
+    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .panel {
+    min-height: 0;
+    border-right: 1px solid var(--color-line);
+  }
+
+  .panel__body {
+    flex: 1;
+    align-content: start;
+    overflow-y: auto;
+    scrollbar-color: var(--color-raised-hover) transparent;
+    scrollbar-width: thin;
+  }
+
+  .stage {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* A size container, so the frame fits both the available width and height. */
+  .frame-area {
+    flex: 1 1 0;
+    min-height: 14rem;
+    container-type: size;
+  }
+
+  .frame {
+    width: min(100cqw, 100cqh * var(--ratio));
+  }
+
+  .history {
+    flex: none;
+  }
+}
+
+/* Landscape phones: pinned bars would leave no room for the form. */
+@media (max-height: 33.99rem) {
+  .panel__footer {
+    position: static;
+  }
+}
+
+@media (min-width: 75rem) {
+  .stage {
+    padding: var(--space-6) var(--space-7) var(--space-5);
+  }
+}

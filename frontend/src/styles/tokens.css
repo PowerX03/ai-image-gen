@@ -1,0 +1,62 @@
+/*
+ * Neutral "viewing room" palette: the greys carry no tint so generated images
+ * keep their true colour. Iris is the only accent.
+ */
+:root {
+  color-scheme: dark;
+
+  --color-panel: #1c1d1f;
+  --color-stage: #2a2b2e;
+  --color-well: #131416;
+  --color-raised: #323438;
+  --color-raised-hover: #3e4045;
+  --color-line: #37393d;
+  --color-control-line: #6f727a;
+
+  --color-text: #eeeff1;
+  --color-text-muted: #b0b3ba;
+  --color-placeholder: #8f929a;
+
+  --color-accent: #b9a7ff;
+  --color-accent-hover: #cbbdff;
+  --color-on-accent: #17131f;
+  --color-error: #ff9d90;
+  --color-success: #8fd8aa;
+  --color-warning: #f2c879;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Trebuchet MS', sans-serif;
+  --font-body: 'Instrument Sans Variable', 'Segoe UI', sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.5rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  --control-height: 2.75rem;
+  --page-gutter: var(--space-4);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 260ms;
+
+  --shadow-float: 0 12px 32px rgb(0 0 0 / 0.4);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: var(--space-5);
+  }
+}
