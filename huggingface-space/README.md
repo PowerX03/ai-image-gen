@@ -33,7 +33,7 @@ Generate stunning images with Stable Diffusion!
 
 ## Created By
 
-**Hasan Abonaaj** - [GitHub](https://github.com/PowerX03/ai-image-generator)
+**Hasan Abonaaj** - [GitHub](https://github.com/PowerX03/ai-image-gen)
 
 ## License
 

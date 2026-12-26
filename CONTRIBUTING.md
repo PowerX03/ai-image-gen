@@ -14,7 +14,7 @@ Thank you for your interest in contributing! This document provides guidelines a
 ```bash
 # Clone your fork
 git clone https://github.com/YOUR_USERNAME/ai-image-generator.git
-cd ai-image-generator
+cd ai-image-gen
 
 # Create virtual environment
 python -m venv .venv

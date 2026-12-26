@@ -7,7 +7,7 @@ A modern web application for AI-powered image generation using Stable Diffusion.
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 ## 🌐 Live Demo
 
-**Frontend**: [https://powerx03.github.io/ai-image-generator/AI-Image-Web/](https://powerx03.github.io/ai-image-generator/AI-Image-Web/)
+**Frontend**: [https://powerx03.github.io/ai-image-gen/AI-Image-Web/](https://powerx03.github.io/ai-image-gen/AI-Image-Web/)
 
 **Demo Login Credentials**:
 - Username: `demo`
@@ -59,8 +59,8 @@ The application includes three main pages:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/PowerX03/ai-image-generator.git
-cd ai-image-generator
+git clone https://github.com/PowerX03/ai-image-gen.git
+cd ai-image-gen
 ```
 
 ### 2. Create Virtual Environment

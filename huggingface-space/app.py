@@ -114,7 +114,7 @@ with gr.Blocks(title="AI Image Generator", theme=gr.themes.Soft()) as demo:
     gr.Markdown("""
     # 🎨 AI Image Generator
     ### Generate stunning images with Stable Diffusion
-    **Created by Hasan Abonaaj** | [GitHub](https://github.com/PowerX03/ai-image-generator)
+    **Created by Hasan Abonaaj** | [GitHub](https://github.com/PowerX03/ai-image-gen)
     """)
     
     with gr.Tabs():
